@@ -1,113 +1,56 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guía para Claude Code (claude.ai/code) al trabajar en este repositorio.
 
-## Project Overview
+## Qué es este proyecto
 
-**Luxor / Excelsior** is a modular sovereignty protocol on the Solana blockchain. The repository contains three independent modules: **LXR** (utility token, active), **XLS** (RWA governance token, locked until DAO activation), and **USDX** (stablecoin, locked until reserve conditions met).
+**land-rjf** es el sitio web de la **marca personal de Roosevelt Joseph Flores**.
 
-## Repository Structure
+El punto de partida es el código y el contenido del sitio de **Luxor Intelligence** (`land-luxor-intelligence`), que se copió aquí como base. Gran parte de ese contenido (Luxor, LXR/XLS/USDX, preventa, ecosistema) se reutiliza y se irá adaptando a la marca personal. Al hacer cambios:
+- La marca principal del sitio es **Roosevelt Joseph Flores**. Luxor Intelligence y sus productos aparecen como empresas/proyectos de su ecosistema, no como la marca del sitio.
+- No reintroducir referencias a **Udreamms** (proyecto antiguo, retirado de este repo).
+- Lo que siga diciendo "Luxor Intelligence" como marca principal (Navbar, metadatos, schema SEO, textos de `messages/`) está pendiente de adaptar.
 
-| Directory | Purpose |
-|-----------|---------|
-| `smart-contracts/` | Anchor (Rust) on-chain program — the core protocol |
-| `admin-dashboard/` | Next.js internal management UI with wallet/protocol controls |
-| `landing-page/` | Public-facing Next.js website with i18n (8 locales) |
-| `pos-integrations/` | Point-of-sale merchant integration tools |
+## Stack
 
-## Commands
+- **Next.js 15** (App Router), **React 19**, TypeScript, **Tailwind CSS v4**, framer-motion, recharts, lucide-react.
+- **i18n**: `next-intl`. Locales activos: `en` (por defecto) y `es` (`i18n/routing.ts`). Todas las rutas van bajo `app/[locale]/`. En `messages/` hay archivos para de/fr/ja/pt/ru/zh, pero están incompletos y no están activos.
+- **Solana** (se mantiene): wallet adapter (`components/providers/WalletContextProvider.tsx`), `@coral-xyz/anchor`, Solana Actions/Blinks (`components/home/BlinkComponent.tsx`, cabeceras CORS en `next.config.mjs`). IDL del programa en `lib/idl/excelsior.json`. Program ID: `9d7SeR8Njzh32piG1HBxNR33VJJYVroubsQKKjkBjmfv`.
+- **Despliegue**: Vercel (`vercel.json`). Imágenes remotas permitidas: GitHub, Cloudinary, Firebase Storage.
 
-### Admin Dashboard (`admin-dashboard/`)
+## Comandos
+
 ```bash
-npm run dev       # Start dev server
-npm run build     # Production build
-npm run lint      # ESLint check
+npm run build     # Build de producción (postbuild genera el sitemap: scripts/generate-sitemap.mjs)
+npm run lint      # ESLint
 ```
 
-### Landing Page (`landing-page/`)
-```bash
-npm run dev       # Start dev server
-npm run build     # Production build + generates sitemap (postbuild)
-npm run lint      # ESLint check
-```
+Desarrollo: no arrancar `npm run dev` a mano; usar el servidor común (`servidor land-rjf`, ver CLAUDE.md global). git y npm con `sudo -u itsroosevelt_`.
 
-### Smart Contracts (`smart-contracts/`)
-```bash
-anchor build                              # Compile the Rust program
-anchor test                               # Run the full test suite (localnet)
-anchor deploy --provider.cluster devnet  # Deploy to devnet
-npx ts-node scripts/create_tokens.ts     # Create SPL tokens (or: anchor run create-tokens)
-npx ts-node scripts/init_distribution.ts # Initialize token distribution
-```
+## Estructura
 
-Individual test files:
-```bash
-npx ts-mocha tests/excelsior.ts          # Main protocol tests
-npx ts-mocha tests/access_control.ts    # Access control tests
-npx ts-mocha tests/e2e_flow.ts          # End-to-end flow tests
-```
+| Ruta | Contenido |
+|------|-----------|
+| `app/[locale]/page.tsx` | Inicio (secciones de `components/home/`) |
+| `app/[locale]/team`, `careers`, `community`, `donate`, `roadmap`, `integrations` | Páginas institucionales |
+| `app/[locale]/luxor`, `excelsior`, `stablecoin`, `luxor-pay`, `intelligent-glasses`, `lux-origin` | Productos / tokens del ecosistema |
+| `app/[locale]/presale`, `private-sale` (con `sections/`) | Venta de tokens |
+| `app/[locale]/privacy`, `terms`, `data-deletion` | Páginas legales (`components/legal/LegalPage.tsx`) |
+| `components/layout/` | `Navbar.tsx`, `Footer.tsx` |
+| `lib/` | `jobs-data.ts`, `social-links.tsx`, `team-slugs.ts`, IDL |
+| `docs/` | Guías de despliegue (Vercel, Firebase/GCP, variables de entorno) heredadas del sitio base |
 
-## Smart Contract Architecture
+## Ecosistema (referencias heredadas que se mantienen)
 
-The single Anchor program (`programs/excelsior/`) is deployed at `9d7SeR8Njzh32piG1HBxNR33VJJYVroubsQKKjkBjmfv` (devnet and mainnet). It handles all three token modules.
+- **Roosevelt Super Intelligence (SI)** — `itsroosevelt.com`. Usar siempre "Super Intelligence (SI)", nunca "Artificial Intelligence"/"AI" para el producto.
+- **Luxor Intelligence** — `https://www.luxorintelligence.com` (dominio canónico con `www`; `byluxor.com` es antiguo, no usar).
+- **Royalty** — `itsroyalty.us` · **Sterling** — `itssterling.com` · **Por Mi** — `itspormi.com`.
+- Tokens: **LXR** (utilidad, activo), **XLS** (gobernanza RWA, bloqueado hasta voto DAO + multisig), **USDX** (stablecoin, bloqueado hasta condiciones de reserva). No presentar XLS/USDX como activos.
+- Correos de Luxor: `support@`, `legal@`, `business@`, `careers@luxorintelligence.com` (no usar `sales@`). `roosevelt@luxorintelligence.com` solo en secciones de preventa.
 
-**Key instruction groups** (`src/instructions/`):
-- `init_ix.rs` — Protocol initialization
-- `swap.rs` — `buy_xls` / `redeem_xls` (LXR ↔ XLS)
-- `stake.rs` — XLS staking/unstaking
-- `fees.rs` — Fee harvesting and distribution (Fee Collector → XLS Vault 30% / USDX Reserve 30% / Founder 40%)
-- `distribution.rs` — Rent income distribution across 12 RWA vaults
-- `vesting.rs` — Linear vesting with cliff and optional TGE percentage
-- `withdrawals.rs` — Timelock-gated withdrawals with daily limits
-- `access_control.rs` — Operator roles + emergency pause
-- `config_management.rs` — Oracle config (Pyth primary, Chainlink fallback), module feature flags
-- `inflation.rs` — Periodic inflation emission and manual burn
-- `usdx_ops.rs` — USDX mint/redeem (locked until reserve conditions met)
+## Pendientes conocidos
 
-**State accounts** (`src/state/`): `config.rs`, `user_account.rs`, `vesting.rs`, `security.rs`, `access_control.rs`
-
-**Toolchain**: Anchor `0.32.1`, Solana `3.0.10` (set in `Anchor.toml`). Wallet for scripts: `wallets/admin.json`.
-
-## Admin Dashboard Architecture
-
-- **Framework**: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, shadcn/ui
-- **Auth**: NextAuth v5 with credentials provider — credentials come from `ADMIN_USERNAME` / `ADMIN_PASSWORD` env vars
-- **Solana integration**: `@coral-xyz/anchor` + `@solana/wallet-adapter-react`. The IDL is at `lib/idl.json`; wallet registry (all protocol vault addresses) is at `lib/wallet-addresses.json`
-- **Multi-environment**: `lib/environments.ts` defines `devnet` / `mainnet` / `testnet` configs with program IDs, mint addresses, and multisig addresses. Default is `devnet`
-- **Route groups**: `(auth)/login` for sign-in; `(dashboard)/` for protected pages; `(dashboard)/modules/[id]` for per-module views
-
-## Landing Page Architecture (luxorpage)
-
-- **Framework**: Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4
-- **Deployment**: Vercel (CDN global, auto-scaling, preview deployments)
-- **i18n**: `next-intl` with 8 locales (en, es, fr, pt, de, zh, ja, ru) — translation files in `messages/`. The `[locale]` dynamic segment wraps all routes
-- **Backend**: Firebase/GCP (Firestore for data, Cloud Functions for serverless logic)
-- **Key components**: All 17 section components in `components/home/` (Hero, LiveStats, TokenomicsChart, IconMarquee, etc.)
-
-### Deployment Details
-- **Frontend**: Vercel (https://luxorpage.vercel.app)
-- **Backend**: Firebase Console + GCP
-- **Documentation**: See `docs/DEPLOYMENT_ARCHITECTURE.md`, `docs/ENV_SETUP_GUIDE.md`, `docs/VERCEL_DEPLOYMENT.md`, `docs/FIREBASE_GCP_SETUP.md`
-
-## Protocol Key Addresses
-
-- **Program ID (devnet/mainnet)**: `9d7SeR8Njzh32piG1HBxNR33VJJYVroubsQKKjkBjmfv`
-- **Genesis Squad (initial supply holder)**: `HQ8eEKM88MWZ45sKaXoD3jf3fHUYQqYCgYeogRrejRe`
-- **Fee Collector**: `DdWG5ooDR84VfkM7nK5yTx9FnWNMQWk7NzTsTYQzBZmU`
-- **Multisig threshold**: 4-of-6 signers required for high-risk operations (emergency pause, liquidity migration, vault fund movements)
-
-For all vault addresses, see `admin-dashboard/lib/wallet-addresses.json`.
-
-## Important Notes
-
-- The **XLS module** is constitutionally locked and inactive — its activation requires a DAO vote + multisig ratification. Do not add code that bypasses this.
-- The **USDX module** mint is gated behind reserve/audit conditions (`usdx_ops.rs`).
-- Any movement of non-personal-wallet funds requires a 48-hour public announcement per the whitepaper.
-- Mainnet program IDs and mint addresses in `environments.ts` have `// TODO: Update for Mainnet` markers and currently use devnet values.
-
-## Dominio, correos y páginas legales (2026-10-04)
-- Dominio canónico: `https://www.luxorintelligence.com` (el dominio sin `www` redirige 308). `byluxor.com` es antiguo: no usar.
-- Correos: `support@`, `legal@`, `business@`, `careers@luxorintelligence.com` (no usar "sales@"). `roosevelt@luxorintelligence.com` se mantiene solo en las secciones de preventa.
-- Páginas legales (inglés, para ambos locales): `/[locale]/privacy`, `/terms`, `/data-deletion` (`components/legal/LegalPage.tsx`). Cubren `luxorintelligence.com` y Roosevelt; Roosevelt tiene las suyas en `itsroosevelt.com`. Texto generado con IA, sin revisión legal; ver `land-rai/docs/legal-review.md`. Hay Google Analytics (gtag) en `app/[locale]/layout.tsx`: requiere aviso de cookies/consentimiento en EEE/Reino Unido.
-- Marca: Roosevelt es **Roosevelt Super Intelligence (SI)**; no usar "Artificial Intelligence"/"AI" para el producto.
-- Pie de página: columnas Assets (LXR, XLS, USDX) y Ecosystem (Roosevelt `itsroosevelt.com`, Royalty `itsroyalty.us`, Sterling `itssterling.com`).
+- Definir dominio y correos propios de la marca personal.
+- Adaptar marca, metadatos y schema SEO (`app/[locale]/page.tsx` aún dice "By Luxor" / `github.com/byluxor`; también `integrations/[id]/page.tsx`).
+- Los videos del Hero, Showcase y Architecture están alojados en el bucket de Firebase `udreamms-platform-1`: hay que moverlos a un almacenamiento propio y cambiar las URLs.
+- Páginas legales: texto generado con IA, sin revisión legal (ver `land-rai/docs/legal-review.md`); hoy hablan de Luxor Intelligence LLC. Hay Google Analytics (gtag) en `app/[locale]/layout.tsx`: falta aviso de cookies/consentimiento para EEE/Reino Unido.

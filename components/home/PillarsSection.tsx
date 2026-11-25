@@ -74,12 +74,6 @@ export function PillarsSection() {
             external: true,
         },
         {
-            image: 'https://firebasestorage.googleapis.com/v0/b/landluxor.firebasestorage.app/o/Ecosystem%2FWhatsApp%20Image%202026-07-13%20at%2010.02.08%20AM.jpeg?alt=media&token=4dc67b27-5ba1-4293-acd7-2d2895c4538f',
-            title: 'UDREAMMS | YOUR DREAM IN AMERICA',
-            href: 'https://udreamms.com/',
-            external: true,
-        },
-        {
             image: 'https://firebasestorage.googleapis.com/v0/b/landluxor.firebasestorage.app/o/Ecosystem%2Fpor-mi-america.png?alt=media&token=9a28c490-8674-4434-8dc1-67c0a9ce60db',
             title: 'POR MI | THE NEW TECHNOLOGICAL REPUBLIC',
             href: 'https://itspormi.com/',

@@ -295,11 +295,11 @@ export default function Footer() {
                     {/* Logo Area */}
                     <div className="flex items-center gap-3 group cursor-default">
                         <img
-                            src="/assets/icons/esfera.png"
-                            alt="Luxor Logo"
-                            className="w-8 h-8 object-contain brightness-125 filter group-hover:rotate-12 transition-transform duration-500"
+                            src="https://firebasestorage.googleapis.com/v0/b/landluxor.firebasestorage.app/o/RJF%2FA2002291-C13A-4481-8223-5BA833E67650.jpeg?alt=media&token=d3d7ba1a-a397-4405-a703-ab0990001b37"
+                            alt="Roosevelt Logo"
+                            className="w-8 h-8 rounded-full object-cover group-hover:rotate-12 transition-transform duration-500"
                         />
-                        <span className="text-lg font-sans font-medium tracking-tighter">Luxor Intelligence</span>
+                        <span className="text-lg font-sans font-medium tracking-tighter">Roosevelt</span>
                     </div>
 
                     {/* Secondary Navigation */}

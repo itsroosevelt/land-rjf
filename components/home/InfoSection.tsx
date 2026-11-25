@@ -31,6 +31,8 @@ interface CommonSectionProps {
     showButton?: boolean;
     buttonText?: string;
     actions?: React.ReactNode;
+    /** Content shown full-width at the bottom of the section. */
+    footer?: React.ReactNode;
     gradient?: string;
 }
 
@@ -66,6 +68,7 @@ export function InfoSection({
     showButton = false,
     buttonText,
     actions,
+    footer,
     gradient = "from-blue-500/20 via-purple-500/10 to-transparent"
 }: CommonSectionProps) {
     
@@ -168,6 +171,17 @@ export function InfoSection({
                     </div>
                 </motion.div>
             </div>
+            {footer && (
+                <motion.div
+                    initial={{ opacity: 0, y: 30 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1, ease: "easeOut" }}
+                    className="relative z-10 max-w-[1600px] mx-auto mt-24 md:mt-32 flex justify-center text-white"
+                >
+                    {footer}
+                </motion.div>
+            )}
         </section>
     );
 }

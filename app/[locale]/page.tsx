@@ -55,6 +55,7 @@ export default async function HomePage() {
         eyebrow={t('eyebrow')}
         title={t('title')}
         subtitle={t('subtitle')}
+        cta={t('hero_cta')}
       />
 
       <BlueParticles />

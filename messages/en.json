@@ -1,7 +1,8 @@
 {
     "HomePage": {
-        "title": "Welcome to the Luxor\nThe future is yours",
-        "subtitle": "Luxor Intelligence is building an interconnected Web3 ecosystem that connects businesses and users to the digital economy through Roosevelt Super Intelligence, Royalty, a decentralized financial institution, and Sterling, a platform for multisig security, token launches, and payments, all supported by $LXR (Luxor), $XLS (Excelsior), and $USDX, its stablecoin.",
+        "title": "Roosevelt Joseph Flores",
+        "subtitle": "Building Real-World Finance × Web3 | Ex-Banker → Builder | Technology, Payments & Super Intelligence",
+        "hero_cta": "Check out our success here",
         "cta_main": "Enter the Vault",
         "cta_secondary": "Read the Whitepaper",
         "features": {
@@ -35,7 +36,7 @@
                 "personal_sub": "Direct liquidity"
             }
         },
-        "eyebrow": "Connecting Real-World Assets with Web3",
+        "eyebrow": "Economist | Businessman | Developer | Engineer",
         "innovation": {
             "title": "What exactly is Luxor?",
             "subtitle": "Luxor (LXR) is the native utility token of the Luxor ecosystem. It's not a passive asset; it's an active tool designed for those who build, entrepreneur, and consume in the new digital economy.",
