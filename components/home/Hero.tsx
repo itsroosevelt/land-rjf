@@ -1,8 +1,13 @@
 'use client';
 
-import { motion, useInView } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
-import React, { useRef, useEffect } from 'react';
+import Image from 'next/image';
+import React, { useRef } from 'react';
+
+// Hero collage images (black background)
+const PORTRAIT_IMAGE = 'https://firebasestorage.googleapis.com/v0/b/landluxor.firebasestorage.app/o/RJF%2FA2002291-C13A-4481-8223-5BA833E67650.png?alt=media&token=fe37c9d3-bca2-42aa-af34-2c40b2521b29';
+const CARD_IMAGE = 'https://firebasestorage.googleapis.com/v0/b/landluxor.firebasestorage.app/o/RJF%2FGemini_Generated_Image_g55ikfg55ikfg55i.jpeg?alt=media&token=e2f47d54-1af5-4542-b7d9-fe0771f2cd0e';
 
 interface HeroProps {
     eyebrow: string;
@@ -12,40 +17,65 @@ interface HeroProps {
 }
 
 export const Hero = ({ eyebrow, title, subtitle, cta }: HeroProps) => {
-    const bgVideoUrl = "https://firebasestorage.googleapis.com/v0/b/udreamms-platform-1.firebasestorage.app/o/New%20Video%20Luxor.mp4?alt=media&token=a5cd5a16-be9f-43df-bd1e-e702012fa88d";
-
     const sectionRef = useRef<HTMLElement>(null);
-    const bgVideoRef = useRef<HTMLVideoElement>(null);
-
-    const isSectionInView = useInView(sectionRef, { amount: 0.1 });
-
-    useEffect(() => {
-        if (bgVideoRef.current) {
-            if (isSectionInView) bgVideoRef.current.play().catch(() => { });
-            else bgVideoRef.current.pause();
-        }
-    }, [isSectionInView]);
 
     return (
-        <section ref={sectionRef} className="relative w-full flex flex-col md:min-h-[105vh] md:justify-end items-center overflow-hidden bg-black">
-            {/* 1. Main Background Video Layer */}
-            <div className="absolute inset-0 w-full h-full z-0 overflow-hidden">
-                <video
-                    ref={bgVideoRef}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                    className="w-full h-full object-cover grayscale-[0.2] brightness-75 scale-125 md:scale-115 -translate-y-14 md:-translate-y-20"
-                    preload="metadata"
-                    src={bgVideoUrl}
-                />
-                {/* Subtle fade transition to black */}
-                <div className="absolute bottom-0 left-0 w-full h-12 bg-gradient-to-t from-black to-transparent" />
+        <section ref={sectionRef} className="relative w-full flex flex-col h-[100svh] min-h-[560px] justify-end items-center overflow-hidden bg-black">
+            {/* 1. Image collage on black */}
+            <div className="absolute inset-0 w-full h-full z-0 overflow-hidden bg-black">
+                {/* Left: card image, smaller and vertically centered */}
+                <div className="absolute inset-y-0 left-[8%] lg:left-[12%] w-[48%] sm:w-[38%] lg:w-[30%] flex items-center">
+                    <motion.div
+                        initial={{ opacity: 0, x: -40 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 1.2, ease: 'easeOut' }}
+                        className="relative w-full h-[55%] md:h-[65%] lg:h-[70%]"
+                    >
+                        <Image
+                            src={CARD_IMAGE}
+                            alt="Royalty card"
+                            fill
+                            priority
+                            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 38vw, 48vw"
+                            className="object-cover object-center"
+                        />
+                        {/* Blend the image's edges into the black background */}
+                        <div className="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-black to-transparent" />
+                        <div className="absolute inset-x-0 top-0 h-1/5 bg-gradient-to-b from-black to-transparent" />
+                        <div className="absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-t from-black to-transparent" />
+                    </motion.div>
+                </div>
+
+                {/* Right: portrait (transparent PNG), larger and vertically centered */}
+                <div className="absolute inset-y-0 right-0 w-[80%] sm:w-[62%] lg:w-[50%] flex items-center">
+                    <motion.div
+                        initial={{ opacity: 0, x: 40 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 1.2, delay: 0.2, ease: 'easeOut' }}
+                        className="relative w-full h-[70%] md:h-[85%] lg:h-[92%]"
+                        style={{
+                            // Soften the photo's bottom cut into the black background
+                            maskImage: 'linear-gradient(to bottom, black 78%, transparent 100%)',
+                            WebkitMaskImage: 'linear-gradient(to bottom, black 78%, transparent 100%)',
+                        }}
+                    >
+                        <Image
+                            src={PORTRAIT_IMAGE}
+                            alt="Roosevelt Joseph Flores"
+                            fill
+                            priority
+                            sizes="(min-width: 1024px) 50vw, (min-width: 640px) 62vw, 80vw"
+                            className="object-contain object-right"
+                        />
+                    </motion.div>
+                </div>
+
+                {/* Bottom fade so the centered text stays readable */}
+                <div className="absolute bottom-0 left-0 w-full h-[45%] bg-gradient-to-t from-black via-black/70 to-transparent" />
             </div>
 
             {/* 2. Content Layer Container */}
-            <div className="relative z-10 w-full px-6 pt-28 pb-24 md:pt-24 md:pb-36 md:px-16 lg:px-24 flex flex-col items-center justify-center gap-12">
+            <div className="relative z-10 w-full px-6 pt-24 pb-12 md:pb-16 md:px-16 lg:px-24 flex flex-col items-center justify-center gap-12">
 
                 {/* Original Text Layer */}
                 <motion.div
