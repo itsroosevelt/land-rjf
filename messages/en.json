@@ -2,6 +2,7 @@
     "HomePage": {
         "title": "Roosevelt Joseph Flores",
         "subtitle": "Building Real-World Finance × Web3 | Ex-Banker → Builder | Technology, Payments & Super Intelligence",
+        "hero_mission": "I architect and build technological solutions combining superintelligence, hardware, software, and decentralized finance to break down barriers and empower entrepreneurs and business leaders across the entire Americas—North, Central, and South. My mission is to unite through technology what political barriers have failed to bridge for decades.",
         "hero_cta": "Check out our success here",
         "cta_main": "Enter the Vault",
         "cta_secondary": "Read the Whitepaper",
@@ -36,7 +37,7 @@
                 "personal_sub": "Direct liquidity"
             }
         },
-        "eyebrow": "Economist | Businessman | Developer | Engineer",
+        "eyebrow": "Entrepreneur | Economist | Businessman | Developer | Engineer",
         "innovation": {
             "title": "What exactly is Luxor?",
             "subtitle": "Luxor (LXR) is the native utility token of the Luxor ecosystem. It's not a passive asset; it's an active tool designed for those who build, entrepreneur, and consume in the new digital economy.",

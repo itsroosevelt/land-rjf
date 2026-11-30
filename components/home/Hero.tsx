@@ -1,30 +1,53 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import Image from 'next/image';
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
+
+// Hero background video
+const BG_VIDEO_URL = "https://firebasestorage.googleapis.com/v0/b/udreamms-platform-1.firebasestorage.app/o/New%20Video%20Luxor.mp4?alt=media&token=a5cd5a16-be9f-43df-bd1e-e702012fa88d";
 
 // Hero collage images (black background)
-const PORTRAIT_IMAGE = 'https://firebasestorage.googleapis.com/v0/b/landluxor.firebasestorage.app/o/RJF%2FA2002291-C13A-4481-8223-5BA833E67650.png?alt=media&token=fe37c9d3-bca2-42aa-af34-2c40b2521b29';
-const CARD_IMAGE = 'https://firebasestorage.googleapis.com/v0/b/landluxor.firebasestorage.app/o/RJF%2FGemini_Generated_Image_g55ikfg55ikfg55i.jpeg?alt=media&token=e2f47d54-1af5-4542-b7d9-fe0771f2cd0e';
+const PORTRAIT_IMAGE = 'https://firebasestorage.googleapis.com/v0/b/landluxor.firebasestorage.app/o/RJF%2Frjf-4k-n.png?alt=media&token=76140ab8-ea12-46d4-9b43-1afe761f29b9';
+const CARD_IMAGE = 'https://firebasestorage.googleapis.com/v0/b/landluxor.firebasestorage.app/o/RJF%2Froyalty-card.png?alt=media&token=76b07ccd-7535-4a60-9804-48d06e2516f6';
 
 interface HeroProps {
     eyebrow: string;
     title: string;
     subtitle: string;
+    mission?: string;
     cta?: string;
 }
 
-export const Hero = ({ eyebrow, title, subtitle, cta }: HeroProps) => {
+export const Hero = ({ eyebrow, title, subtitle, mission, cta }: HeroProps) => {
     const sectionRef = useRef<HTMLElement>(null);
+    const bgVideoRef = useRef<HTMLVideoElement>(null);
+    const isSectionInView = useInView(sectionRef, { amount: 0.1 });
+
+    // Play the video only while the Hero is on screen
+    useEffect(() => {
+        if (!bgVideoRef.current) return;
+        if (isSectionInView) bgVideoRef.current.play().catch(() => { });
+        else bgVideoRef.current.pause();
+    }, [isSectionInView]);
 
     return (
         <section ref={sectionRef} className="relative w-full flex flex-col h-[100svh] min-h-[560px] justify-end items-center overflow-hidden bg-black">
-            {/* 1. Image collage on black */}
-            <div className="absolute inset-0 w-full h-full z-0 overflow-hidden bg-black">
+            {/* 1. Main Background Video Layer */}
+            <div className="absolute inset-0 w-full h-full z-0 overflow-hidden">
+                <video
+                    ref={bgVideoRef}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    className="w-full h-full object-cover grayscale-[0.2] brightness-75 scale-125 md:scale-115 -translate-y-14 md:-translate-y-20"
+                    preload="metadata"
+                    src={BG_VIDEO_URL}
+                />
                 {/* Left: card image, smaller and vertically centered */}
-                <div className="absolute inset-y-0 left-[8%] lg:left-[12%] w-[48%] sm:w-[38%] lg:w-[30%] flex items-center">
+                <div className="absolute inset-y-0 left-[1%] lg:left-[3%] w-[48%] sm:w-[38%] lg:w-[30%] flex items-center">
                     <motion.div
                         initial={{ opacity: 0, x: -40 }}
                         animate={{ opacity: 1, x: 0 }}
@@ -37,12 +60,8 @@ export const Hero = ({ eyebrow, title, subtitle, cta }: HeroProps) => {
                             fill
                             priority
                             sizes="(min-width: 1024px) 30vw, (min-width: 640px) 38vw, 48vw"
-                            className="object-cover object-center"
+                            className="object-contain object-center drop-shadow-[0_20px_40px_rgba(0,0,0,0.6)]"
                         />
-                        {/* Blend the image's edges into the black background */}
-                        <div className="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-black to-transparent" />
-                        <div className="absolute inset-x-0 top-0 h-1/5 bg-gradient-to-b from-black to-transparent" />
-                        <div className="absolute inset-x-0 bottom-0 h-1/5 bg-gradient-to-t from-black to-transparent" />
                     </motion.div>
                 </div>
 
@@ -52,7 +71,7 @@ export const Hero = ({ eyebrow, title, subtitle, cta }: HeroProps) => {
                         initial={{ opacity: 0, x: 40 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 1.2, delay: 0.2, ease: 'easeOut' }}
-                        className="relative w-full h-[70%] md:h-[85%] lg:h-[92%]"
+                        className="relative w-full h-[50%] md:h-[60%] lg:h-[68%]"
                         style={{
                             // Soften the photo's bottom cut into the black background
                             maskImage: 'linear-gradient(to bottom, black 78%, transparent 100%)',
@@ -89,19 +108,19 @@ export const Hero = ({ eyebrow, title, subtitle, cta }: HeroProps) => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ delay: 0.3 }}
-                        className="text-[10px] md:text-xs font-bold uppercase tracking-[0.25em] text-blue-400 mb-4 md:mb-3 font-sans"
+                        className="text-[10px] md:text-xs font-bold uppercase tracking-[0.25em] bg-gradient-to-r from-blue-400 to-blue-600 bg-clip-text text-transparent mb-4 md:mb-3 font-sans"
                     >
                         {eyebrow}
                     </motion.span>
 
                     {/* Main Title - Scaled for impact on mobile and tablets */}
-                    <h1 style={{ fontSize: 'clamp(1.5rem, 7vw, 3.5rem)' }} className="font-normal text-white mb-6 md:mb-5 tracking-tight leading-[1.05] font-sans whitespace-nowrap group-hover:scale-[1.01] transition-transform duration-700">
+                    <h1 style={{ fontSize: 'clamp(1.6rem, 7vw, 4.25rem)' }} className="font-normal text-white mb-6 md:mb-5 tracking-tight leading-[1.05] font-sans whitespace-nowrap group-hover:scale-[1.01] transition-transform duration-700">
                         {title}
                     </h1>
 
-                    {/* Subtitle - More compact */}
-                    <p className="text-sm md:text-sm lg:text-[15px] text-white/80 max-w-lg leading-relaxed font-sans font-light text-center">
-                        {subtitle}
+                    {/* Subtitle + mission in one justified paragraph */}
+                    <p className="text-xs md:text-[13px] lg:text-sm text-white/80 max-w-xl leading-relaxed font-sans font-light text-justify [text-align-last:center] hyphens-auto">
+                        {mission ? `${subtitle}. ${mission}` : subtitle}
                     </p>
 
                     {/* Call to scroll: text + blinking arrow below all the text */}
