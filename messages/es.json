@@ -443,6 +443,7 @@
         ]
     },
     "Navbar": {
+        "store": "Tienda",
         "home": "Inicio",
         "luxor": "Luxor",
         "roadmap": "Hoja de Ruta",
@@ -901,7 +902,7 @@
         }
     },
     "Metadata": {
-        "title": "Luxor Intelligence",
+        "title": "Roosevelt Joseph Flores",
         "description": "Conectando usuarios, negocios del mundo real y tecnología web3. Descubre el ecosistema de Luxor Intelligence DAO en Solana: Luxor Pay POS, Royalty Wallet, Intelligent Glasses, Token $LXR, Stablecoin $USDX, Roosevelt Super Intelligence y Excelsior RWA ($XLS).",
         "luxorPay": {
             "title": "Luxor Pay - Pagos Descentralizados | Luxor DAO",

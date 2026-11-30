@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from '@/i18n/routing';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import {
     Menu, X, Send, BarChart2, Disc,
     ChevronDown, ShieldCheck, PieChart,
@@ -29,19 +29,14 @@ export default function Navbar() {
     const t = useTranslations('Navbar');
     const tf = useTranslations('Footer');
     const tc = useTranslations('Common');
+    const locale = useLocale();
+    const storeUrl = locale === 'es'
+        ? 'https://www.newtechnologicalrepublic.com/tienda'
+        : 'https://www.newtechnologicalrepublic.com/store';
     const socialLinks = getSocialLinks(t('docs'));
-    const [isScrolled, setIsScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [activeMega, setActiveMega] = useState<string | null>(null);
     const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-
-    useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 20);
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
 
     useEffect(() => {
         const html = document.documentElement;
@@ -257,10 +252,7 @@ export default function Navbar() {
         <>
             <nav
                 onMouseLeave={handleMouseLeave}
-                className={`fixed top-0 left-0 right-0 w-full z-[65] transition-all duration-500 ${isScrolled || mobileMenuOpen
-                    ? 'bg-black/90 backdrop-blur-lg border-b border-white/10'
-                    : 'bg-transparent border-none'
-                    }`}
+                className="fixed top-0 left-0 right-0 w-full z-[65] bg-transparent border-none"
             >
                 <div className="w-full px-4 sm:px-6 lg:px-12">
                     <div className="flex items-center justify-between h-16">
@@ -270,7 +262,7 @@ export default function Navbar() {
                             <div className="flex-shrink-0">
                                 <Link href="/" className="flex items-center gap-2 group">
                                     <Image
-                                        src="https://firebasestorage.googleapis.com/v0/b/landluxor.firebasestorage.app/o/RJF%2FA2002291-C13A-4481-8223-5BA833E67650.jpeg?alt=media&token=d3d7ba1a-a397-4405-a703-ab0990001b37"
+                                        src="/images/rjf-avatar.png"
                                         alt="Roosevelt Logo"
                                         width={40}
                                         height={40}
@@ -373,12 +365,21 @@ export default function Navbar() {
                             {/* Group 2: Functional Actions */}
                             <div className="flex items-center gap-4">
                                 <div className="flex items-center gap-2">
+                                    {/* Store (transparent button) */}
+                                    <a
+                                        href={storeUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="flex items-center h-9 px-5 rounded-full bg-transparent border border-white/20 text-white text-xs font-sans font-medium uppercase tracking-wider hover:border-white/50 hover:bg-white/5 transition-all"
+                                    >
+                                        {t('store')}
+                                    </a>
                                     {/* Combined Price + Buy Button */}
                                     <Link
                                         href="https://luxorstandard.com"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="flex items-center bg-white/5 border border-white/10 rounded-full h-9 hover:bg-white/10 hover:border-white/20 transition-all group overflow-hidden"
+                                        className="flex items-center bg-transparent border border-white/20 rounded-full h-9 hover:bg-white/5 hover:border-white/20 transition-all group overflow-hidden"
                                     >
                                         <div className="flex items-center gap-2 px-4 h-full">
                                             <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
@@ -668,6 +669,15 @@ export default function Navbar() {
                                             PRIVATE SALE NOW
                                         </motion.button>
                                     </Link>
+                                    <a
+                                        href={storeUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onClick={() => setMobileMenuOpen(false)}
+                                        className="w-full h-16 rounded-full bg-transparent border border-white/20 text-white flex items-center justify-center font-bold text-lg uppercase active:scale-95 transition-all"
+                                    >
+                                        {t('store')}
+                                    </a>
 
 
                                 </div>
